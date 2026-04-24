@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fest-bg:     #1a1208;
+  --color-fest-bg2:    #261a0a;
+  --color-fest-gold:   #D4A017;
+  --color-fest-gold2:  #f0c040;
+  --color-fest-terra:  #C1440E;
+  --color-fest-text:   #F5E6C8;
+  --color-fest-muted:  #a89070;
+  --color-fest-border: #3a2a10;
+
+  --font-display: 'Cinzel Decorative', serif;
+  --font-body:    'Lato', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-fest-bg);
+    color: var(--color-fest-text);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: var(--color-fest-gold);
+    color: var(--color-fest-bg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-fest-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-fest-border);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--color-fest-gold);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--color-fest-muted);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--color-fest-gold);
+    color: var(--color-fest-bg);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.2rem;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-fest-gold2);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--color-fest-gold);
+    color: var(--color-fest-gold);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-outline:hover {
+    background: var(--color-fest-gold);
+    color: var(--color-fest-bg);
+  }
+
+  .divider-branch {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.4;
+  }
+}
+
+/* Fade-in-up animation on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

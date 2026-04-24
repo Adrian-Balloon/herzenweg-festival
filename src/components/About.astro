@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  text1: string;
+  text2: string;
+  text3: string;
+}
+const { title, text1, text2, text3 } = Astro.props;
+---
+
+<section class="py-24 px-6 bg-fest-bg2 relative overflow-hidden">
+  <!-- Subtle background glow -->
+  <div class="absolute right-0 top-0 w-96 h-96 bg-fest-terra opacity-5 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <!-- Branch SVG divider top -->
+    <div class="divider-branch mb-10">
+      <svg viewBox="0 0 300 40" width="300" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 Q75,5 150,20 Q225,35 300,20" stroke="#D4A017" stroke-width="1"/>
+        <path d="M100,20 Q110,8 120,3" stroke="#D4A017" stroke-width="1"/>
+        <path d="M150,20 Q155,8 158,2" stroke="#D4A017" stroke-width="1"/>
+        <path d="M200,20 Q195,8 192,3" stroke="#D4A017" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <h2 class="section-title mb-8">{title}</h2>
+
+    <p class="text-fest-text text-lg leading-relaxed mb-5 font-light">{text1}</p>
+    <p class="text-fest-text text-lg leading-relaxed mb-5 font-light">{text2}</p>
+    <p class="text-fest-muted text-base leading-relaxed italic">{text3}</p>
+
+    <!-- Branch SVG divider bottom -->
+    <div class="divider-branch mt-10">
+      <svg viewBox="0 0 300 40" width="300" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 Q75,35 150,20 Q225,5 300,20" stroke="#D4A017" stroke-width="1"/>
+        <path d="M100,20 Q110,32 120,37" stroke="#D4A017" stroke-width="1"/>
+        <path d="M150,20 Q155,32 158,38" stroke="#D4A017" stroke-width="1"/>
+        <path d="M200,20 Q195,32 192,37" stroke="#D4A017" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>

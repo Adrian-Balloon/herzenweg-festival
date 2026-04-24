@@ -1,0 +1,59 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  soon: string;
+  waitlist: string;
+  categories: { name: string; price: string; desc: string; highlight?: boolean }[];
+}
+const { title, subtitle, soon, waitlist, categories } = Astro.props;
+---
+
+<section id="tickets" class="py-24 px-6 bg-fest-bg relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-fest-gold opacity-5 rounded-full blur-[120px]"></div>
+  </div>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <h2 class="section-title reveal">{title}</h2>
+    <p class="section-sub reveal">{subtitle}</p>
+
+    <!-- Ticket Cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      {categories.map((cat, i) => (
+        <div
+          class={`reveal relative rounded-sm p-8 text-center transition-all duration-300 hover:-translate-y-1 ${
+            cat.highlight
+              ? 'bg-fest-gold border-2 border-fest-gold'
+              : 'bg-fest-bg2 border border-fest-border hover:border-fest-gold'
+          }`}
+          style={`animation-delay: ${i * 0.1}s`}
+        >
+          {cat.highlight && (
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-fest-terra text-fest-text text-xs font-display tracking-widest uppercase px-4 py-1 rounded-sm">
+              Empfohlen
+            </div>
+          )}
+          <h3 class={`font-display text-lg mb-2 ${cat.highlight ? 'text-fest-bg' : 'text-fest-gold'}`}>
+            {cat.name}
+          </h3>
+          <div class={`text-3xl font-display mb-3 ${cat.highlight ? 'text-fest-bg' : 'text-fest-text'}`}>
+            {cat.price}
+          </div>
+          <p class={`text-sm leading-relaxed ${cat.highlight ? 'text-fest-bg opacity-80' : 'text-fest-muted'}`}>
+            {cat.desc}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Coming soon banner -->
+    <div class="reveal text-center">
+      <div class="inline-flex flex-col items-center gap-4 bg-fest-bg2 border border-fest-border rounded-sm px-10 py-8 max-w-md mx-auto">
+        <div class="text-4xl">🎟</div>
+        <p class="font-display text-fest-gold text-sm tracking-widest uppercase">{soon}</p>
+        <a href="mailto:info@herzenweg-festival.de" class="btn-outline text-sm">{waitlist}</a>
+      </div>
+    </div>
+  </div>
+</section>

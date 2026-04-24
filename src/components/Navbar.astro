@@ -1,0 +1,86 @@
+---
+interface Props {
+  lang: 'de' | 'en';
+  nav: {
+    program: string;
+    lineup: string;
+    location: string;
+    faq: string;
+    tickets: string;
+  };
+}
+const { lang, nav } = Astro.props;
+const otherLang = lang === 'de' ? 'en' : 'de';
+const otherHref = lang === 'de' ? '/en/' : '/';
+---
+
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href={lang === 'de' ? '/' : '/en/'} class="font-display text-fest-gold text-lg tracking-widest uppercase hover:text-fest-gold2 transition-colors">
+      Herzenweg
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8 text-sm tracking-widest uppercase text-fest-muted">
+      <a href="#programm" class="hover:text-fest-gold transition-colors">{nav.program}</a>
+      <a href="#lineup" class="hover:text-fest-gold transition-colors">{nav.lineup}</a>
+      <a href="#anfahrt" class="hover:text-fest-gold transition-colors">{nav.location}</a>
+      <a href="#faq" class="hover:text-fest-gold transition-colors">{nav.faq}</a>
+      <a href="#tickets" class="btn-primary text-xs py-2 px-4">{nav.tickets}</a>
+    </nav>
+
+    <!-- Lang toggle + mobile menu -->
+    <div class="flex items-center gap-4">
+      <a
+        href={otherHref}
+        class="text-xs tracking-widest uppercase border border-fest-border text-fest-muted hover:border-fest-gold hover:text-fest-gold transition-colors px-2 py-1 rounded-sm"
+      >
+        {otherLang.toUpperCase()}
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-toggle" class="md:hidden text-fest-gold" aria-label="Menü">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-fest-bg border-t border-fest-border">
+    <nav class="flex flex-col px-6 py-4 gap-4 text-sm tracking-widest uppercase text-fest-muted">
+      <a href="#programm" class="hover:text-fest-gold transition-colors">{nav.program}</a>
+      <a href="#lineup" class="hover:text-fest-gold transition-colors">{nav.lineup}</a>
+      <a href="#anfahrt" class="hover:text-fest-gold transition-colors">{nav.location}</a>
+      <a href="#faq" class="hover:text-fest-gold transition-colors">{nav.faq}</a>
+      <a href="#tickets" class="btn-primary text-center mt-2">{nav.tickets}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById('navbar')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.style.background = 'rgba(26,18,8,0.96)';
+      navbar.style.backdropFilter = 'blur(12px)';
+      navbar.style.borderBottom = '1px solid #3a2a10';
+    } else {
+      navbar.style.background = 'transparent';
+      navbar.style.backdropFilter = 'none';
+      navbar.style.borderBottom = 'none';
+    }
+  });
+
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+  });
+
+  // Close mobile menu on link click
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+</script>

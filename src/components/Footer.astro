@@ -1,0 +1,43 @@
+---
+interface Props {
+  tagline: string;
+  contact: string;
+  instagram: string;
+  copyright: string;
+  lang: 'de' | 'en';
+}
+const { tagline, contact, instagram, copyright, lang } = Astro.props;
+---
+
+<footer class="bg-fest-bg border-t border-fest-border py-12 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- Logo -->
+      <div class="text-center md:text-left">
+        <div class="font-display text-fest-gold text-xl tracking-widest uppercase mb-1">Herzenweg</div>
+        <p class="text-fest-muted text-xs italic">{tagline}</p>
+      </div>
+
+      <!-- Branch SVG -->
+      <div class="opacity-30">
+        <svg viewBox="0 0 120 40" width="120" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10,30 Q40,10 60,20 Q80,30 110,10" stroke="#D4A017" stroke-width="1"/>
+          <path d="M40,16 Q38,8 35,2" stroke="#D4A017" stroke-width="1"/>
+          <path d="M60,20 Q62,10 64,4" stroke="#D4A017" stroke-width="1"/>
+          <path d="M80,26 Q82,16 85,8" stroke="#D4A017" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- Links -->
+      <div class="flex gap-6 text-xs tracking-widest uppercase text-fest-muted">
+        <a href="mailto:info@herzenweg-festival.de" class="hover:text-fest-gold transition-colors">{contact}</a>
+        <a href="https://instagram.com" target="_blank" class="hover:text-fest-gold transition-colors">{instagram}</a>
+        <a href={lang === 'de' ? '/en/' : '/'} class="hover:text-fest-gold transition-colors">{lang === 'de' ? 'EN' : 'DE'}</a>
+      </div>
+    </div>
+
+    <div class="border-t border-fest-border mt-8 pt-6 text-center">
+      <p class="text-fest-muted text-xs">{copyright}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,128 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  days: string[];
+  placeholder: Record<string, string>;
+}
+const { title, subtitle, days, placeholder } = Astro.props;
+
+const schedule = [
+  [
+    { time: '10:00', type: 'workshop', name: placeholder.workshop + ' — Atemarbeit & Stille' },
+    { time: '13:00', type: 'market', name: placeholder.market },
+    { time: '16:00', type: 'ceremony', name: placeholder.ceremony + ' — Eröffnungsritual' },
+    { time: '20:00', type: 'music', name: placeholder.music + ' — Konzert am Feuer' },
+  ],
+  [
+    { time: '09:00', type: 'meditation', name: placeholder.meditation + ' — Sonnenaufgang' },
+    { time: '11:00', type: 'workshop', name: placeholder.workshop + ' — Kräuterkunde' },
+    { time: '15:00', type: 'workshop', name: placeholder.workshop + ' — Klang & Vibration' },
+    { time: '19:00', type: 'dance', name: placeholder.dance },
+  ],
+  [
+    { time: '10:00', type: 'workshop', name: placeholder.workshop + ' — Traumarbeit' },
+    { time: '14:00', type: 'market', name: placeholder.market + ' — Handgemachtes' },
+    { time: '17:00', type: 'ceremony', name: placeholder.ceremony + ' — Feuer & Wasser' },
+    { time: '21:00', type: 'music', name: placeholder.music },
+  ],
+  [
+    { time: '09:30', type: 'meditation', name: placeholder.meditation + ' — Stille Stunde' },
+    { time: '11:00', type: 'workshop', name: placeholder.workshop + ' — Astrologie' },
+    { time: '15:00', type: 'workshop', name: placeholder.workshop + ' — Schamanische Reise' },
+    { time: '18:00', type: 'dance', name: placeholder.dance + ' — Ecstatic Dance' },
+  ],
+  [
+    { time: '10:00', type: 'workshop', name: placeholder.workshop + ' — Heilpflanzen' },
+    { time: '13:00', type: 'market', name: placeholder.market },
+    { time: '16:00', type: 'workshop', name: placeholder.workshop + ' — Cacao Zeremonie' },
+    { time: '20:00', type: 'music', name: placeholder.music + ' — Liveband' },
+  ],
+  [
+    { time: '09:00', type: 'meditation', name: placeholder.meditation + ' — Yoga & Pranayama' },
+    { time: '12:00', type: 'workshop', name: placeholder.workshop + ' — Akustik & Heilung' },
+    { time: '16:00', type: 'ceremony', name: placeholder.ceremony + ' — Dankbarkeitsritual' },
+    { time: '19:00', type: 'dance', name: placeholder.dance },
+  ],
+  [
+    { time: '10:00', type: 'workshop', name: placeholder.workshop + ' — Integration' },
+    { time: '14:00', type: 'market', name: placeholder.market + ' — Abschlussmarkt' },
+    { time: '17:00', type: 'ceremony', name: placeholder.ceremony + ' — Abschlussritual' },
+    { time: '20:00', type: 'music', name: placeholder.music + ' — Abschlusskonzert' },
+  ],
+];
+
+const typeColor: Record<string, string> = {
+  workshop:  'text-fest-gold',
+  ceremony:  'text-fest-terra',
+  market:    'text-amber-300',
+  music:     'text-emerald-400',
+  meditation:'text-sky-300',
+  dance:     'text-pink-300',
+};
+
+const typeDot: Record<string, string> = {
+  workshop:  'bg-[#D4A017]',
+  ceremony:  'bg-[#C1440E]',
+  market:    'bg-amber-300',
+  music:     'bg-emerald-400',
+  meditation:'bg-sky-300',
+  dance:     'bg-pink-300',
+};
+---
+
+<section id="programm" class="py-24 px-6 bg-fest-bg">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="section-title reveal">{title}</h2>
+    <p class="section-sub reveal">{subtitle}</p>
+
+    <!-- Day Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-10 reveal">
+      {days.map((day, i) => (
+        <button
+          class="day-tab text-xs tracking-widest uppercase px-4 py-2 rounded-sm border transition-all duration-200 cursor-pointer"
+          data-day={i}
+          style={i === 0 ? 'background:#D4A017;color:#1a1208;border-color:#D4A017;font-family:var(--font-display)' : 'background:transparent;color:#a89070;border-color:#3a2a10;font-family:var(--font-display)'}
+        >
+          {day}
+        </button>
+      ))}
+    </div>
+
+    <!-- Day Content -->
+    {schedule.map((events, i) => (
+      <div class={`day-content ${i === 0 ? '' : 'hidden'} reveal`} data-day={i}>
+        <div class="grid gap-3">
+          {events.map((event) => (
+            <div class="flex items-start gap-4 bg-fest-bg2 border border-fest-border rounded-sm px-5 py-4 hover:border-fest-gold transition-colors">
+              <span class="text-fest-muted text-sm font-mono w-14 shrink-0 mt-0.5">{event.time}</span>
+              <div class={`w-2 h-2 rounded-full shrink-0 mt-2 ${typeDot[event.type]}`}></div>
+              <span class={`text-sm font-light ${typeColor[event.type]}`}>{event.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.day-tab');
+  const contents = document.querySelectorAll<HTMLElement>('.day-content');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const day = tab.dataset.day!;
+      tabs.forEach((t) => {
+        t.style.background = 'transparent';
+        t.style.color = '#a89070';
+        t.style.borderColor = '#3a2a10';
+      });
+      tab.style.background = '#D4A017';
+      tab.style.color = '#1a1208';
+      tab.style.borderColor = '#D4A017';
+      contents.forEach((c) => c.classList.add('hidden'));
+      document.querySelector<HTMLElement>(`.day-content[data-day="${day}"]`)?.classList.remove('hidden');
+    });
+  });
+</script>

@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Schedule from '../components/Schedule.astro';
+import Lineup from '../components/Lineup.astro';
+import Location from '../components/Location.astro';
+import FAQ from '../components/FAQ.astro';
+import Tickets from '../components/Tickets.astro';
+import Footer from '../components/Footer.astro';
+import { de } from '../i18n/de';
+
+const t = de;
+---
+
+<Layout
+  title="Herzenweg Festival 2026 — Spirituelles Festival in Oldenburg"
+  description="Ein spirituelles Festival mit Workshops, Handgemachtem und heilsamen Begegnungen. 2.–9. August 2026 in Oldenburg."
+  lang="de"
+>
+  <Navbar lang="de" nav={t.nav} />
+  <Hero
+    tagline={t.hero.tagline}
+    dates={t.hero.dates}
+    location={t.hero.location}
+    cta={t.hero.cta}
+    countdown={t.hero.countdown}
+  />
+  <About title={t.about.title} text1={t.about.text1} text2={t.about.text2} text3={t.about.text3} />
+  <Schedule title={t.schedule.title} subtitle={t.schedule.subtitle} days={t.schedule.days} placeholder={t.schedule.placeholder} />
+  <Lineup title={t.lineup.title} subtitle={t.lineup.subtitle} placeholder={t.lineup.placeholder} />
+  <Location title={t.location.title} subtitle={t.location.subtitle} hint={t.location.hint} directions={t.location.directions} />
+  <FAQ title={t.faq.title} items={t.faq.items} />
+  <Tickets title={t.tickets.title} subtitle={t.tickets.subtitle} soon={t.tickets.soon} waitlist={t.tickets.waitlist} categories={t.tickets.categories} />
+  <Footer tagline={t.footer.tagline} contact={t.footer.contact} instagram={t.footer.instagram} copyright={t.footer.copyright} lang="de" />
+</Layout>

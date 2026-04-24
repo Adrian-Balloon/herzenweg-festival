@@ -1,0 +1,55 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  hint: string;
+  directions: {
+    car: string; carText: string;
+    train: string; trainText: string;
+    bike: string; bikeText: string;
+  };
+}
+const { title, subtitle, hint, directions } = Astro.props;
+---
+
+<section id="anfahrt" class="py-24 px-6 bg-fest-bg">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="section-title reveal">{title}</h2>
+    <p class="section-sub reveal">{subtitle}</p>
+
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <!-- Map -->
+      <div class="reveal rounded-sm overflow-hidden border border-fest-border" style="height: 360px;">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=7.9,53.1,8.3,53.3&layer=mapnik&marker=53.1435,8.2146"
+          width="100%"
+          height="100%"
+          style="border: none; filter: sepia(40%) saturate(80%) hue-rotate(10deg);"
+          title="Oldenburg Karte"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <!-- Info -->
+      <div class="reveal space-y-6">
+        <div class="bg-fest-bg2 border border-fest-border rounded-sm p-5">
+          <p class="text-fest-muted text-sm leading-relaxed italic">{hint}</p>
+        </div>
+
+        {[
+          { icon: '🚗', label: directions.car, text: directions.carText },
+          { icon: '🚆', label: directions.train, text: directions.trainText },
+          { icon: '🚲', label: directions.bike, text: directions.bikeText },
+        ].map((item) => (
+          <div class="flex gap-4">
+            <span class="text-2xl shrink-0 mt-0.5">{item.icon}</span>
+            <div>
+              <h3 class="font-display text-fest-gold text-sm mb-1">{item.label}</h3>
+              <p class="text-fest-muted text-sm leading-relaxed">{item.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

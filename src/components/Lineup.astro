@@ -1,0 +1,47 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  placeholder: string;
+}
+const { title, subtitle, placeholder } = Astro.props;
+
+const artists = [
+  { name: 'Artist Name', role: 'Atemarbeit & Körpertherapie', emoji: '🌿' },
+  { name: 'Artist Name', role: 'Schamanische Zeremonien', emoji: '🔥' },
+  { name: 'Artist Name', role: 'Klangheilung & Gongs', emoji: '🎶' },
+  { name: 'Artist Name', role: 'Handgemachte Naturkosmetik', emoji: '🌸' },
+  { name: 'Artist Name', role: 'Livemusik & Meditation', emoji: '🎵' },
+  { name: 'Artist Name', role: 'Astrologie & Raumarbeit', emoji: '✨' },
+  { name: 'Artist Name', role: 'Traumarbeit & Bewusstsein', emoji: '🌙' },
+  { name: 'Artist Name', role: 'Ecstatic Dance', emoji: '💫' },
+];
+---
+
+<section id="lineup" class="py-24 px-6 bg-fest-bg2 relative">
+  <div class="absolute left-0 top-1/2 w-64 h-64 bg-fest-gold opacity-5 rounded-full blur-[80px] pointer-events-none"></div>
+
+  <div class="max-w-5xl mx-auto">
+    <h2 class="section-title reveal">{title}</h2>
+    <p class="section-sub reveal">{subtitle}</p>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      {artists.map((a, i) => (
+        <div
+          class="reveal group bg-fest-bg border border-fest-border rounded-sm p-6 text-center hover:border-fest-gold transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+          style={`animation-delay: ${i * 0.06}s`}
+        >
+          <div class="text-4xl mb-3">{a.emoji}</div>
+          <div class="font-display text-fest-gold text-sm mb-1 group-hover:text-fest-gold2 transition-colors">
+            {placeholder}
+          </div>
+          <div class="text-fest-muted text-xs leading-relaxed">{a.role}</div>
+        </div>
+      ))}
+    </div>
+
+    <p class="text-center text-fest-muted text-sm mt-8 reveal">
+      Weitere Künstler & Referenten werden in Kürze bekannt gegeben.
+    </p>
+  </div>
+</section>

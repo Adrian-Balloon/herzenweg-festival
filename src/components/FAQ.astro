@@ -1,0 +1,44 @@
+---
+interface Props {
+  title: string;
+  items: { q: string; a: string }[];
+}
+const { title, items } = Astro.props;
+---
+
+<section id="faq" class="py-24 px-6 bg-fest-bg2">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="section-title reveal">{title}</h2>
+
+    <div class="space-y-3 mt-10">
+      {items.map((item, i) => (
+        <div class="reveal faq-item border border-fest-border rounded-sm overflow-hidden" style={`animation-delay: ${i * 0.05}s`}>
+          <button
+            class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fest-bg transition-colors gap-4 cursor-pointer"
+          >
+            <span class="font-display text-fest-text text-sm leading-relaxed">{item.q}</span>
+            <svg class="faq-icon shrink-0 text-fest-gold transition-transform duration-200 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="faq-answer hidden px-5 pb-5">
+            <p class="text-fest-muted text-sm leading-relaxed border-t border-fest-border pt-4">{item.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const btn = item.querySelector('button')!;
+    const answer = item.querySelector('.faq-answer')!;
+    const icon = item.querySelector('.faq-icon')!;
+    btn.addEventListener('click', () => {
+      const open = !answer.classList.contains('hidden');
+      answer.classList.toggle('hidden', open);
+      (icon as HTMLElement).style.transform = open ? '' : 'rotate(180deg)';
+    });
+  });
+</script>
